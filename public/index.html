@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>APEX</title>
+    <link rel="stylesheet" href="/assets/styles.css">
+  </head>
+  <body>
+<div class="app">
+  <!-- ============ TOP BAR ============ -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">A</div>
+      <div><h1>APEX</h1><small>YOUR AI ASSISTANT</small></div>
+    </div>
+    <div class="search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="globalSearch" type="text" placeholder="Ask APEX anything..." aria-label="Ask APEX anything" />
+      <div class="kbd"><span>Ctrl</span><span>K</span></div>
+    </div>
+    <div class="top-actions">
+      <div class="mic-global-control" aria-live="polite">
+        <span class="mic-global-status" id="microphoneStatus"><i></i><span>MICROPHONE OFF</span></span>
+        <button class="mic-global-toggle" id="globalMicToggle" type="button" aria-pressed="false">ENABLE</button>
+      </div>
+      <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button class="icon-btn" id="bellBtn" title="Notifications" aria-label="Notifications">
+        <span class="dot"></span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+      </button>
+      <button class="user-chip" id="userBtn">
+        <span class="av">A</span>
+        <span class="meta"><small>Good Evening</small><b id="userName">You</b></span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="window-controls" aria-label="Window controls">
+        <button class="window-btn" id="minimizeWindow" type="button" aria-label="Minimize">-</button>
+        <button class="window-btn" id="maximizeWindow" type="button" aria-label="Maximize">[]</button>
+        <button class="window-btn close" id="closeWindow" type="button" aria-label="Close">x</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ SIDEBAR ============ -->
+  <nav class="sidebar">
+    <button class="nav-item active" data-view="home">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg> Home
+    </button>
+    <button class="nav-item" data-view="chat">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Chat
+    </button>
+    <button class="nav-item" data-view="voice">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h2l2-6 3 12 3-9 2 3h4"/></svg> Voice
+    </button>
+    <button class="nav-item" data-view="training">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18"/><path d="M5 8h14"/><path d="M7 16h10"/></svg> Training
+    </button>
+    <button class="nav-item" data-view="tasks">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg> Tasks
+      <span class="badge" data-badge="tasks">2</span>
+    </button>
+    <button class="nav-item" data-view="notes">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h4"/></svg> Notes
+      <span class="badge" data-badge="notes">2</span>
+    </button>
+    <button class="nav-item" data-view="reminders">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg> Reminders
+      <span class="badge" data-badge="reminders">1</span>
+    </button>
+    <button class="nav-item" data-view="memory">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg> Memory
+    </button>
+    <button class="nav-item" data-view="knowledge">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M12 4h9"/><path d="M4 9h16"/><path d="M4 15h16"/><path d="M4 4h.01"/><path d="M4 20h.01"/></svg> Knowledge
+      <span class="badge" data-badge="knowledge">0</span>
+    </button>
+    <button class="nav-item" data-view="activity">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l2-8 4 16 2-8h6"/><path d="M3 20h18"/></svg> Activity
+    </button>
+    <button class="nav-item" data-view="center">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg> Center
+    </button>
+    <button class="nav-item" data-view="skills">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 4.6L19 9l-4 3.5L16 18l-4-2.5L8 18l1-5.5L5 9l5.1-1.4z"/></svg> Skills
+    </button>
+    <button class="nav-item" data-view="settings">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.82 1.17V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15H4.5a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 6 9.4l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 11 4.6h.09A1.65 1.65 0 0 0 12 3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 2.82 1.18l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 21 11h.09"/></svg> Settings
+    </button>
+    <div class="side-quote">
+      <em>"A smarter tomorrow, together."</em>
+      <div class="line"></div>
+      <div class="z">APEX</div>
+      <div class="v">v2.0</div>
+    </div>
+  </nav>
+
+  <!-- ============ MAIN AREA ============ -->
+  <main class="main">
+    <!-- HOME -->
+    <section class="view active" data-view="home">
+      <div class="hero">
+        <div class="hero-copy">
+          <div class="tag">AI ASSISTANT</div>
+          <h2>Good Evening,<br><b id="heroName">You.</b></h2>
+          <p>Think. Create. Solve.<br>Together.</p>
+        </div>
+        <div class="orb-wrap"><div class="orb" id="homeOrb"></div></div>
+        <div class="hero-keywords">
+          <div class="line"></div>
+          INTELLIGENCE<br>PRODUCTIVITY<br>CREATIVITY<br>ALL IN ONE.
+        </div>
+      </div>
+      <div class="home-bottom">
+        <div class="quick-grid">
+          <button class="qa" data-action="chat">
+            <svg class="qi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <b>Start a Chat</b><small>Get instant answers</small>
+            <span class="arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></span>
+          </button>
+          <button class="qa" data-action="voice">
+            <svg class="qi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h2l2-6 3 12 3-9 2 3h4"/></svg>
+            <b>Talk to APEX</b><small>Use your voice</small>
+            <span class="arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></span>
+          </button>
+          <button class="qa" data-action="newtask">
+            <svg class="qi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+            <b>Create a Task</b><small>Stay organized</small>
+            <span class="arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></span>
+          </button>
+          <button class="qa" data-action="newnote">
+            <svg class="qi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 22h4M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg>
+            <b>Create a Note</b><small>Capture ideas</small>
+            <span class="arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></span>
+          </button>
+        </div>
+        <div class="promptbar">
+          <button class="clip" title="Attach" aria-label="Attach file"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></button>
+          <input id="homePrompt" type="text" placeholder="Ask APEX anything..." />
+          <button class="send-btn" id="homeSend" aria-label="Send"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg></button>
+        </div>
+        <div class="chips">
+          <button class="chip" data-prompt="Summarize this for me:"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11H3v10h6zM21 3h-6v18h6zM15 7H9v14h6z"/></svg> Summarize this</button>
+          <button class="chip" data-prompt="Help me plan my day"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> Plan my day</button>
+          <button class="chip" data-prompt="Search the web for:"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20"/></svg> Search the web</button>
+          <button class="chip" data-prompt="Give me ideas for:"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 22h4M15 14c.2-1 .6-1.7 1.4-2.5A4.6 4.6 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.8.8 1.2 1.5 1.4 2.5"/></svg> Give me ideas</button>
+          <button class="chip" data-prompt="Analyze this:"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg> Analyze this</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAT -->
+    <section class="view" data-view="chat">
+      <div class="view-head"><div><h2>Chat</h2><p>Get instant answers from APEX</p></div>
+        <button class="btn-primary" id="clearChat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg> Clear</button>
+      </div>
+      <div class="view-body scroll" id="chatLog"><div class="chat-log" id="chatMessages"></div></div>
+      <div style="padding: 0 28px 20px;">
+        <div class="promptbar">
+          <button class="clip" id="chatMic" title="Voice input" aria-label="Voice input"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg></button>
+          <input id="chatPrompt" type="text" placeholder="Message APEX..." />
+          <button class="send-btn" id="chatSend" aria-label="Send"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VOICE -->
+    <section class="view voice-view" data-view="voice">
+      <div class="voice-stage">
+        <div class="orb" id="voiceOrb"></div>
+      </div>
+      <div class="voice-panel">
+        <div class="voice-status" id="voiceStatus">READY</div>
+        <div class="voice-transcript" id="voiceTranscript"></div>
+        <div class="voice-context" id="voiceContext">No active voice context.</div>
+        <p class="voice-hint">Tap the mic and speak. APEX will listen, think, and respond out loud. The orb pulses in sync with the voice.</p>
+        <div class="voice-diagnostics" id="voiceDiagnostics"></div>
+        <div class="voice-debug" id="voiceDebugPanel" aria-label="Conversation debug"></div>
+        <div class="voice-actions">
+          <button class="mic-btn" id="voiceMic" type="button" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg> ENABLE WAKE WORD</button>
+          <button class="diag-btn" data-action="voicecheck">RUN VOICE CHECK</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VOICE TRAINING -->
+    <section class="view" data-view="training">
+      <div class="view-head"><div><h2>Voice Training</h2><p>See how APEX hears, wakes, and responds</p></div>
+        <div class="setting-actions"><button class="mini-btn" data-action="replayvoice">Replay Last</button><button class="mini-btn primary" data-action="voice">Open Voice</button></div>
+      </div>
+      <div class="view-body scroll">
+        <div class="training-grid">
+          <div class="training-panel">
+            <div class="panel-title">Live Interpretation</div>
+            <div class="voice-debug training-debug" id="voiceTrainingDebug"></div>
+            <div class="training-reason" id="voiceDebugReason">Waiting for voice input.</div>
+          </div>
+          <div class="training-panel">
+            <div class="panel-title">Quick Phrase Tests</div>
+            <div class="phrase-grid">
+              <button class="mini-btn" data-voice-test="hello">hello</button>
+              <button class="mini-btn" data-voice-test="hello APEX">hello APEX</button>
+              <button class="mini-btn" data-voice-test="APEX">APEX</button>
+              <button class="mini-btn" data-voice-test="wake up APEX">wake up APEX</button>
+              <button class="mini-btn" data-voice-test="how are you">how are you</button>
+              <button class="mini-btn" data-voice-test="open Chrome">open Chrome</button>
+            </div>
+          </div>
+          <div class="training-panel wide">
+            <div class="panel-title">Last Voice Context</div>
+            <div class="voice-context training-context" id="voiceTrainingContext">No active voice context.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TASKS -->
+    <section class="view" data-view="tasks">
+      <div class="view-head"><div><h2>Tasks</h2><p>Stay organized</p></div></div>
+      <div class="view-body scroll">
+        <div class="add-row"><input id="taskInput" placeholder="Add a new task..." /><button class="btn-primary" data-add="tasks"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg> Add</button></div>
+        <div class="list" id="taskList"></div>
+      </div>
+    </section>
+
+    <!-- NOTES -->
+    <section class="view" data-view="notes">
+      <div class="view-head"><div><h2>Notes</h2><p>Capture ideas</p></div></div>
+      <div class="view-body scroll">
+        <div class="add-row"><input id="noteInput" placeholder="Write a note..." /><button class="btn-primary" data-add="notes"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg> Add</button></div>
+        <div class="list" id="noteList"></div>
+      </div>
+    </section>
+
+    <!-- REMINDERS -->
+    <section class="view" data-view="reminders">
+      <div class="view-head"><div><h2>Reminders</h2><p>Never miss a thing</p></div></div>
+      <div class="view-body scroll">
+        <div class="add-row"><input id="reminderInput" placeholder="Remind me to..." /><button class="btn-primary" data-add="reminders"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg> Add</button></div>
+        <div class="list" id="reminderList"></div>
+      </div>
+    </section>
+
+    <!-- MEMORY -->
+    <section class="view" data-view="memory">
+      <div class="view-head"><div><h2>Memory</h2><p>What APEX remembers about you</p></div></div>
+      <div class="view-body scroll"><div class="list" id="memoryList"></div></div>
+    </section>
+
+    <!-- KNOWLEDGE -->
+    <section class="view" data-view="knowledge">
+      <div class="view-head"><div><h2>Knowledge</h2><p>Manage what APEX has learned</p></div>
+        <button class="btn-primary" data-action="runlearning"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18"/><path d="M5 8h14"/><path d="M7 16h10"/></svg> Learn</button>
+      </div>
+      <div class="view-body scroll">
+        <div class="knowledge-toolbar">
+          <input class="field" id="knowledgeSearch" placeholder="Search learned knowledge..." />
+          <select class="field compact-field" id="knowledgeFilter">
+            <option value="all">All</option>
+            <option value="approved">Permanent</option>
+            <option value="draft">Drafts</option>
+            <option value="important">Important</option>
+            <option value="self">Self-learned</option>
+            <option value="web">Web learned</option>
+          </select>
+        </div>
+        <div class="knowledge-grid" id="knowledgeList"></div>
+      </div>
+    </section>
+
+    <!-- ACTIVITY -->
+    <section class="view" data-view="activity">
+      <div class="view-head"><div><h2>Activity</h2><p>What APEX has done and when</p></div>
+        <button class="btn-primary" id="clearActivity"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg> Clear</button>
+      </div>
+      <div class="view-body scroll"><div class="activity-list" id="activityList"></div></div>
+    </section>
+
+    <!-- CENTER -->
+    <section class="view" data-view="center">
+      <div class="view-head"><div><h2>Center</h2><p>Your command center</p></div></div>
+      <div class="view-body scroll"><div class="quick-grid" id="centerGrid" style="grid-template-columns:repeat(3,1fr)"></div></div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="view" data-view="skills">
+      <div class="view-head"><div><h2>Skills</h2><p>Capabilities APEX can perform</p></div></div>
+      <div class="view-body scroll"><div class="quick-grid" id="skillsGrid" style="grid-template-columns:repeat(3,1fr)"></div></div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="view" data-view="settings">
+      <div class="view-head"><div><h2>Settings</h2><p>Configure APEX</p></div></div>
+      <div class="view-body scroll">
+        <div class="setting-row"><div class="txt"><b>Your name</b><small>How APEX greets you</small></div><input class="add-row" style="width:180px;height:40px;border-radius:10px;background:var(--panel-2);border:1px solid var(--border);padding:0 12px;outline:none" id="setName" /></div>
+        <div class="setting-row"><div class="txt"><b>Speak responses aloud</b><small>APEX reads chat replies using your voice engine</small></div><button class="switch on" data-toggle="tts"></button></div>
+        <div class="setting-row"><div class="txt"><b>Voice response mode</b><small>Choose how much APEX speaks out loud</small></div><select class="field" id="setVoiceResponseMode"><option value="full">Full voice</option><option value="short">Short voice</option><option value="silent_commands">Silent commands</option><option value="wake_only">Wake only</option></select></div>
+        <div class="setting-row"><div class="txt"><b>Light theme</b><small>Switch between dark and light</small></div><button class="switch" data-toggle="light"></button></div>
+        <div class="setting-row"><div class="txt"><b>Voice</b><small>Speech synthesis voice</small></div><select class="field" id="voiceSelect"></select></div>
+        <div class="setting-row"><div class="txt"><b>Voice engine</b><small>Use system speech or local Kokoro TTS</small></div><select class="field" id="setTtsProvider"><option value="system">System voice</option><option value="kokoro">Kokoro TTS</option></select></div>
+        <div class="setting-row"><div class="txt"><b>Kokoro server</b><small>Local Kokoro TTS URL</small></div><input class="field wide-field" id="setKokoroUrl" placeholder="http://127.0.0.1:8880" /></div>
+        <div class="setting-row"><div class="txt"><b>Voice preset</b><small>Fast choices for APEX's voice character</small></div><select class="field compact-field" id="setVoicePreset"><option value="uk-deep">British deep</option><option value="uk-natural">British natural</option><option value="us-deep">American deep</option><option value="us-natural">American natural</option><option value="commanding">Commanding</option></select></div>
+        <div class="setting-row"><div class="txt"><b>Kokoro voice</b><small>Choose a valid local Kokoro voice</small></div><select class="field compact-field" id="setKokoroVoice"></select></div>
+        <div class="setting-row"><div class="txt"><b>Kokoro speed</b><small>Controls generated speech speed</small></div><input class="field compact-field" id="setKokoroSpeed" type="number" min="0.5" max="2" step="0.1" /></div>
+        <div class="setting-row"><div class="txt"><b>Kokoro status</b><small>Warm up or test the selected voice</small></div><div class="setting-actions"><span class="status-chip limited" id="kokoroStatus">Standby</span><button class="mini-btn" data-action="warmkokoro">Warm Up</button><button class="mini-btn primary" data-action="testvoice">Test Voice</button></div></div>
+        <div class="setting-row"><div class="txt"><b>Assistant mode</b><small>How APEX should think and respond</small></div><select class="field" id="setMode"><option value="standard">Standard</option><option value="command">Command</option><option value="advisor">Advisor</option><option value="coding">Coding</option><option value="quiet">Quiet</option></select></div>
+        <div class="setting-row"><div class="txt"><b>AI reasoning</b><small>Use APEX's AI brain when available</small></div><button class="switch on" data-toggle="agent"></button></div>
+        <div class="setting-row"><div class="txt"><b>APEX Brain layer</b><small>Inject APEX identity, memory, and behavior rules into model replies</small></div><button class="switch on" data-toggle="apex-brain"></button></div>
+        <div class="setting-group">
+          <div class="setting-group-head"><div><b>Self-learning</b><small>Let APEX research allowed topics and save drafts for approval</small></div><div class="setting-actions"><button class="mini-btn" data-action="runlearning">Run Check</button><button class="switch" data-toggle="self-learning"></button></div></div>
+          <div class="setting-row"><div class="txt"><b>Auto-save learned knowledge</b><small>Store self-learned results directly as permanent memory</small></div><button class="switch" data-toggle="self-learning-autosave"></button></div>
+          <div class="setting-row"><div class="txt"><b>Learning topics</b><small>Comma-separated areas APEX may research by itself</small></div><input class="field wide-field" id="setLearningTopics" placeholder="AI assistants, Windows automation" /></div>
+          <div class="setting-row"><div class="txt"><b>Learning interval</b><small>How often automatic checks may run</small></div><select class="field compact-field" id="setLearningInterval"><option value="60">Hourly</option><option value="360">Every 6 hours</option><option value="720">Twice daily</option><option value="1440">Daily</option><option value="10080">Weekly</option></select></div>
+          <div class="self-learning-panel" id="selfLearningPanel"></div>
+        </div>
+        <div class="setting-row"><div class="txt"><b>AI provider</b><small>Choose ChatGPT, Claude, DeepSeek, or a local model bridge</small></div><select class="field wide-field" id="setAiProvider"></select></div>
+        <div class="setting-row"><div class="txt"><b>AI model</b><small>Choose the model APEX uses for deeper reasoning</small></div><select class="field wide-field" id="setAiModel"></select></div>
+        <div class="setting-row"><div class="txt"><b>Custom model</b><small>Use a model ID that is not in the preset list</small></div><input class="field wide-field" id="setCustomAiModel" placeholder="gpt-5" /></div>
+        <div class="setting-group">
+          <div class="setting-group-head"><div><b>AI provider connections</b><small>Connection status for ChatGPT, Claude, DeepSeek, and local models</small></div></div>
+          <div class="provider-grid" id="aiProviderGrid"></div>
+        </div>
+        <div class="setting-group">
+          <div class="setting-group-head"><div><b>Connected tools</b><small>Choose what APEX is allowed to open or use</small></div><div class="setting-actions"><button class="mini-btn" data-action="disabletools">Disable All</button><button class="mini-btn primary" data-action="enabletools">Enable All</button></div></div>
+          <div class="tool-grid" id="toolSettingsGrid"></div>
+        </div>
+        <div class="setting-group">
+          <div class="setting-group-head"><div><b>APEX plugins</b><small>Service bridges for mail, calendar, messages, and social tools</small></div></div>
+          <div class="plugin-grid" id="pluginSettingsGrid"></div>
+        </div>
+        <div class="setting-row"><div class="txt"><b>Wake word</b><small>Require APEX before voice commands</small></div><button class="switch on" data-toggle="wake"></button></div>
+        <div class="setting-row"><div class="txt"><b>Wake-word listening</b><small>Start listening automatically when microphone consent is enabled and APEX launches</small></div><button class="switch on" data-toggle="listen"></button></div>
+        <div class="setting-row"><div class="txt"><b>Show voice details</b><small>Reveal transcript, status, diagnostics, and debug on the Voice screen</small></div><button class="switch" data-toggle="voice-details"></button></div>
+        <div class="setting-row"><div class="txt"><b>Stay on Voice page</b><small>Keep APEX on the Voice screen while responding to voice input</small></div><button class="switch on" data-toggle="voice-stay"></button></div>
+        <div class="setting-row"><div class="txt"><b>Orb size</b><small>Adjust the Voice screen orb scale</small></div><input class="field compact-field" id="setVoiceOrbSize" type="range" min="0.7" max="1.5" step="0.05" /></div>
+        <div class="setting-row"><div class="txt"><b>Orb sensitivity</b><small>Control how strongly the orb reacts to voice</small></div><input class="field compact-field" id="setVoiceOrbSensitivity" type="range" min="0.5" max="2" step="0.1" /></div>
+        <div class="setting-row"><div class="txt"><b>Orb position</b><small>Move the Voice orb back to center</small></div><button class="mini-btn primary" data-action="resetorb">Reset Orb</button></div>
+        <div class="setting-row"><div class="txt"><b>Wake name</b><small>The name that wakes the assistant</small></div><input class="field compact-field" id="setWakeName" placeholder="APEX" /></div>
+        <div class="setting-row"><div class="txt"><b>Address names</b><small>Names APEX can randomly call you</small></div><input class="field wide-field" id="setAddressNames" placeholder="Boss, Master" /></div>
+        <div class="setting-row"><div class="txt"><b>Voice language</b><small>Prefer a system language for speech</small></div><select class="field" id="setVoiceLang"><option value="">System default</option><option value="en-GB">English UK</option><option value="en-US">English US</option></select></div>
+        <div class="setting-row"><div class="txt"><b>Voice speed</b><small>Control how fast APEX speaks</small></div><input class="field compact-field" id="setVoiceRate" type="number" min="0.5" max="1.8" step="0.1" /></div>
+        <div class="setting-row"><div class="txt"><b>Voice pitch</b><small>Lower values make APEX deeper</small></div><input class="field compact-field" id="setVoicePitch" type="number" min="0.5" max="1.8" step="0.1" /></div>
+        <div class="setting-row diag-row"><div class="txt"><b>Voice diagnostics</b><small>Live health for mic, speech, recognition, and local transcription</small></div><div class="mini-status" id="settingsVoiceDiagnostics"></div></div>
+        <div class="setting-row diag-row"><div class="txt"><b>Conversation debug</b><small>What APEX heard, matched, and tried to do</small></div><div class="mini-debug" id="settingsVoiceDebug"></div></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ RIGHT PANEL ============ -->
+  <aside class="right scroll">
+    <div class="r-card">
+      <div class="r-head"><span class="lbl"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l2-8 4 16 2-8h6"/></svg> System Status</span><span class="pill-live"><span class="d"></span> Live</span></div>
+      <div id="statusList"></div>
+    </div>
+
+    <div class="r-card">
+      <div class="r-head"><span class="lbl"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.1 14a5 5 0 1 0-6.2 0"/><path d="M12 2v2"/></svg> Planner</span><button class="view-all" data-prompt="show current plan">View</button></div>
+      <div id="plannerStatus"></div>
+    </div>
+
+    <div class="r-card">
+      <div class="r-head"><span class="lbl"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l2-8 4 16 2-8h6"/></svg> Recent Activity</span><button class="view-all" data-view="activity">View all</button></div>
+      <div id="recentActivity"></div>
+    </div>
+
+    <div class="r-card">
+      <div class="r-head"><span class="lbl"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> Today</span><button class="view-all" data-view="tasks">View all</button></div>
+      <div id="todayList"></div>
+      <button class="new-task-btn" data-action="newtask"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg> New Task</button>
+    </div>
+
+    <div class="r-card">
+      <div class="r-head"><span class="lbl"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> Recent Notes</span><button class="view-all" data-view="notes">View all</button></div>
+      <div id="recentNotes"></div>
+    </div>
+
+    <div class="r-card">
+      <div class="r-head"><span class="lbl"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/></svg> Reminders</span><button class="view-all" data-view="reminders">View all</button></div>
+      <div id="recentReminders"></div>
+    </div>
+
+    <div class="possib"><div class="t">HIGHER<b>POSSIBILITIES</b></div></div>
+  </aside>
+</div>
+
+<div class="toast-wrap" id="toasts"></div>
+    <script src="/assets/app.js" type="module"></script>
+  </body>
+</html>

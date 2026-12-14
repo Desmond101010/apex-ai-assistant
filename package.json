@@ -1,0 +1,19 @@
+{
+  "name": "apex-api",
+  "version": "1.1.0",
+  "description": "APEX personal assistant API and desktop app.",
+  "type": "module",
+  "main": "desktop/main.js",
+  "scripts": {
+    "api": "node src/server.js",
+    "desktop": "set ELECTRON_RUN_AS_NODE=&& \"node_modules\\electron\\dist\\electron.exe\" .",
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "devDependencies": {
+    "electron": "^44.1.1"
+  }
+}
